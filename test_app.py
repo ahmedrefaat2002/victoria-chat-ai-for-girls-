@@ -143,6 +143,15 @@ class HealthChatTests(unittest.TestCase):
         self.assertIn("English / Español", page)
         self.assertIn("Health information is general", page)
 
+    def test_static_offline_answers_are_served_for_github_pages(self):
+        response = self.client.get("/offline_answers.json")
+        self.assertEqual(response.status_code, 200)
+        data = response.get_json()
+        response.close()
+        self.assertEqual(data["conversation"], app.OFFLINE_CONVERSATION)
+        self.assertEqual(data["periodHealth"], app.OFFLINE_PERIOD_HEALTH)
+        self.assertEqual(data["sourceSites"], list(app.SOURCE_SITES))
+
     def test_chat_endpoint_validates_message(self):
         self.assertEqual(self.client.post("/chat", json={}).status_code, 400)
         self.assertEqual(

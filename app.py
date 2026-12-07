@@ -596,6 +596,11 @@ def client_script():
     return send_from_directory(BASE_DIR, "script.js")
 
 
+@app.route("/offline_answers.json")
+def offline_answers():
+    return send_from_directory(BASE_DIR, "offline_answers.json")
+
+
 @app.route("/chat", methods=["POST"])
 def chat():
     data = request.get_json(silent=True)
